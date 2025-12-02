@@ -178,7 +178,7 @@ problem6 = {
         10: (1, 0, 0, 3),   # start left of tap, cap 3
     },
 }
-#optimal: 20
+#optimal: 21
 problem7 = {
     "Size":  (4, 4),
 
@@ -249,7 +249,7 @@ problem_hard2 = {
         10: (2, 3, 0, 3),  # right of tap
     },
 }
-#optimal: 42
+#optimal: 24
 problem_hard3 = {
     "Size":  (5, 5),
 
@@ -482,12 +482,37 @@ problem_12x12_snake_hard = {
 
 
 def main():
-
+    
     start = time.time()
-    problem = [problem_10x10_single]
+    problem = [Problem_pdf, problem1, problem2, problem3, problem4,problem5_deadend, problem6, problem7,
+               problem_hard1, problem_hard2, problem_hard3, problem_hard4, problem_hard5, problem_hard6,
+               problem_load, problem_10x10_single, problem_12x12_snake, problem_12x12_snake_hard]
+    print('================= Now Astar ====================')
+    i = 0
     for p in problem:
-        for a in ['astar','gbfs']:
+        print('---------------------------------------------------------------------------')
+        print('Solving problem:', i)
+        for a in ['astar']:
             solve_problems(p, a)
+            end1 = time.time()
+            print('Submission for this problem took:', end1-start, 'seconds.')
+        print('---------------------------------------------------------------------------')
+        print()
+        print()
+        i += 1
+    i = 0
+    print('================= Now GBFS ====================')
+    for p in problem:
+        print('---------------------------------------------------------------------------')
+        print('Solving problem:', i)
+        for a in ['gbfs']:
+            solve_problems(p, a)
+            end1 = time.time()
+            print('Submission for this problem took:', end1-start, 'seconds.')
+        print('---------------------------------------------------------------------------')
+        print()
+        print()
+        i += 1
     end = time.time()
     print('Submission took:', end-start, 'seconds.')
 
